@@ -1,0 +1,8 @@
+# Google Colab cell (renders work, but 3D/WebGL compositions need --gl=swangle and are slow on CPU):
+!git clone <your copy of this folder> hs && cd hs   # or upload the zip and !unzip HS-Grow-3D-Skill.zip
+!apt-get -qq install -y ffmpeg
+!curl -fsSL https://deb.nodesource.com/setup_20.x | bash - && apt-get -qq install -y nodejs
+!pip -q install numpy edge-tts
+%cd HS-Grow-3D-Skill/project
+!npm install --no-fund --no-audit
+!npx remotion render src/index.ts EmuWar2 out/emu.mp4 --concurrency=2
